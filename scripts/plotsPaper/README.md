@@ -294,6 +294,12 @@ When the input `.npz` includes the 21 meV profile, the same command also writes 
 
 `plot_moire_geometry.py` builds `figures/SM_twist_angle.pdf` from the combined
 155–205° Gamma runs for S11 (2.6°, 2.8°, 3.0°) and S3 (1.5°, 1.8°, 2.1°).
+In this figure, the right-axis angle is labeled \(\eta\) and uses the convention
+\(\eta_{\mathrm{figure}}=60^\circ-\eta_{\mathrm{original}}\), where
+\(\eta_{\mathrm{original}}\) is the value from the geometry formula (the
+convention used in the other manuscript). The curve, sample markers, and
+horizontal guides all use this transformed value; the plotted symbol remains
+\(\eta\).
 Export S11 heatmaps with an L1 cutoff of 10 meV and S3 heatmaps with an L1
 cutoff of 20 meV. Both rows use an L2 cutoff of 10 meV and the plotted quantity
 is the minimum L2 separation distance. From the repository root:

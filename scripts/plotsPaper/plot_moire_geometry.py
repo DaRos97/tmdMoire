@@ -31,6 +31,7 @@ def moire_length(theta_deg):
     )
 
 def mini_bz_rotation_deg(theta_deg):
+    """Return eta in the original, uncomplemented convention."""
     theta = theta_deg / 180.0 * np.pi
     eta_rad = np.arctan(
         np.tan(theta / 2.0) * (A_WSE2 + A_WS2) / (A_WSE2 - A_WS2)
@@ -178,7 +179,9 @@ def main():
 
     theta = np.linspace(0.5, 5.0, 500)
     a_m = moire_length(theta)
-    eta_deg = mini_bz_rotation_deg(theta)
+    eta_original_deg = mini_bz_rotation_deg(theta)
+    # This figure labels the complementary convention as eta.
+    eta_deg = 60.0 - eta_original_deg
 
     theta_marks_s11 = [2.6, 2.8, 3.0]
     theta_marks_s3 = [1.5, 1.8, 2.1]
@@ -215,28 +218,28 @@ def main():
     label_y_offsets_s11 = {2.6: 23, 2.8: 20, 3.0: 17}
     for tm in theta_marks_s11:
         am_val = moire_length(tm)
-        et_val = mini_bz_rotation_deg(tm)
+        eta_val = 60.0 - mini_bz_rotation_deg(tm)
         x_frac = (tm - x_min) / (x_max - x_min)
         ax1.axvline(x=tm, color="gray", ls="--", lw=0.8, alpha=0.6)
         ax1.plot(tm, am_val, "o", color="C0", ms=5)
-        ax1b.plot(tm, et_val, "o", color="C1", ms=5)
+        ax1b.plot(tm, eta_val, "o", color="C1", ms=5)
         ax1.axhline(y=am_val, xmax=x_frac, color="C0", ls="--", lw=0.8, alpha=0.6)
-        ax1b.axhline(y=et_val, xmin=x_frac, color="C1", ls="--", lw=0.8, alpha=0.6)
+        ax1b.axhline(y=eta_val, xmin=x_frac, color="C1", ls="--", lw=0.8, alpha=0.6)
         ax1b.text(tm + 0.03, label_y_offsets_s11[tm], f"{tm}\u00b0", fontsize=10, color="gray",
                   va="center", bbox=dict(facecolor="white", edgecolor="none", pad=1))
 
     for tm in theta_marks_s3:
         am_val = moire_length(tm)
-        et_val = mini_bz_rotation_deg(tm)
+        eta_val = 60.0 - mini_bz_rotation_deg(tm)
         x_frac = (tm - x_min) / (x_max - x_min)
         ax1.axvline(x=tm, color="gray", ls="--", lw=0.8, alpha=0.6)
         ax1.plot(tm, am_val, "o", color="C0", ms=5)
-        ax1b.plot(tm, et_val, "o", color="C1", ms=5)
+        ax1b.plot(tm, eta_val, "o", color="C1", ms=5)
         ax1.axhline(y=am_val, xmax=x_frac, color="C0", ls="--", lw=0.8, alpha=0.6)
-        ax1b.axhline(y=et_val, xmin=x_frac, color="C1", ls="--", lw=0.8, alpha=0.6)
+        ax1b.axhline(y=eta_val, xmin=x_frac, color="C1", ls="--", lw=0.8, alpha=0.6)
         ax1b.text(
             tm + 0.03,
-            et_val - 5,
+            eta_val - 5,
             f"{tm}\u00b0",
             fontsize=10,
             color="gray",
